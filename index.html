@@ -3,89 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOOMSDAY | Fan-Made 2D Fighting Game</title>
+    <title>DOOMSDAY | Marvel Fan-Made Fighting Arena</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/select-cards.css">
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-[#FFC93C] selection:text-[#2B2D31]">
+<body class="min-h-screen antialiased selection:bg-[#ED1D24] selection:text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-        <!-- Header -->
-        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#383A40] pb-4 mb-6">
+        <!-- Marvel-Style Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#2C2C35] pb-5 mb-6">
             <div>
-                <div class="inline-flex items-center gap-2 bg-[#232529] border border-[#383A40] rounded-full px-3 py-1 mb-2">
-                    <span class="bg-[#FFC93C] text-[#2B2D31] text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">FAN EDITION</span>
-                    <span class="text-xs text-[#D9DADC]">2D Arena Fighter &middot; Best of 3 Rounds</span>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="bg-[#ED1D24] text-white text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5">FAN TRIBUTE</span>
+                    <span class="text-xs uppercase tracking-[0.18em] text-[#9CA3AF]">Earth's Mightiest Arena &middot; Best of 3</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    DOOMS<span class="bg-[#FFC93C] text-[#2B2D31] px-2 py-0.5 rounded-md ml-0.5">DAY</span>
-                </h1>
+                <div class="flex items-baseline gap-3">
+                    <h1 class="marvel-logo-box text-3xl sm:text-5xl">DOOMSDAY</h1>
+                    <span class="font-marvel text-sm sm:text-base text-[#9CA3AF] tracking-[0.25em] hidden sm:inline">COMBAT EDITION</span>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                <button id="btn-sound" class="px-3 py-1.5 rounded-lg bg-[#232529] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] transition-colors">
-                    Sound: ON
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest">
+                <button id="btn-sound" class="px-4 py-2 bg-[#141418] hover:bg-[#1A1A20] border border-[#2C2C35] text-white font-semibold transition-colors">
+                    SFX: ON
                 </button>
-                <button id="btn-back-menu" class="hidden px-3 py-1.5 rounded-lg bg-[#232529] hover:bg-[#383A40] border border-[#383A40] text-[#FFC93C] font-semibold transition-colors">
-                    Character Select
+                <button id="btn-back-menu" class="hidden px-4 py-2 bg-[#141418] hover:bg-[#ED1D24] border border-[#ED1D24] text-white font-bold transition-colors">
+                    Assemble Roster
                 </button>
             </div>
         </header>
 
         <!-- SCREEN 1: 3D POSTER CHARACTER SELECT -->
         <section id="select-screen" class="space-y-6">
-            <!-- Mode & Fight Bar -->
-            <div class="bg-[#232529] border border-[#383A40] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Battle Control Bar -->
+            <div class="bg-[#141418] border border-[#2C2C35] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#94969C] mr-1">Mode:</span>
-                    <button data-mode="1p" class="mode-btn px-4 py-2 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors">1P vs AI</button>
-                    <button data-mode="2p" class="mode-btn px-4 py-2 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-semibold transition-colors">2P Local</button>
+                    <span class="text-xs font-bold uppercase tracking-[0.15em] text-[#9CA3AF] mr-1">Battle Mode:</span>
+                    <button data-mode="1p" class="mode-btn px-4 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors">1P vs AI</button>
+                    <button data-mode="2p" class="mode-btn px-4 py-1.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-[#D1D5DB] text-xs font-semibold uppercase tracking-wider transition-colors">2P Versus</button>
                 </div>
 
                 <div id="ai-diff-wrap" class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#94969C] mr-1">AI:</span>
-                    <button data-diff="easy" class="diff-btn px-3 py-1.5 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-medium transition-colors">Easy</button>
-                    <button data-diff="normal" class="diff-btn px-3 py-1.5 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors">Normal</button>
-                    <button data-diff="brutal" class="diff-btn px-3 py-1.5 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-medium transition-colors">Brutal</button>
+                    <span class="text-xs font-bold uppercase tracking-[0.15em] text-[#9CA3AF] mr-1">Threat Level:</span>
+                    <button data-diff="easy" class="diff-btn px-3 py-1.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-[#D1D5DB] text-xs font-semibold uppercase tracking-wider transition-colors">Recruit</button>
+                    <button data-diff="normal" class="diff-btn px-3 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors">Avenger</button>
+                    <button data-diff="brutal" class="diff-btn px-3 py-1.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-[#D1D5DB] text-xs font-semibold uppercase tracking-wider transition-colors">Omega</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#94969C]">Picking For:</span>
-                    <button id="slot-p1-btn" class="px-3 py-1.5 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-extrabold transition-colors">P1: DOOM</button>
-                    <button id="slot-p2-btn" class="px-3 py-1.5 rounded-lg bg-[#1E2024] border border-[#383A40] text-[#D9DADC] text-xs font-bold transition-colors">P2: IRON MAN</button>
+                    <span class="text-xs font-bold uppercase tracking-[0.15em] text-[#9CA3AF]">Select For:</span>
+                    <button id="slot-p1-btn" class="px-3.5 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors">P1: DOOM</button>
+                    <button id="slot-p2-btn" class="px-3.5 py-1.5 bg-[#0B0B0D] border border-[#2C2C35] text-[#D1D5DB] text-xs font-bold uppercase tracking-wider transition-colors">AI: STARK</button>
                 </div>
 
-                <button id="btn-start-match" class="px-6 py-2.5 rounded-lg bg-[#FFC93C] hover:bg-[#FFD566] text-[#2B2D31] text-sm font-extrabold uppercase tracking-wider transition-colors">
-                    Start Fight
+                <button id="btn-start-match" class="marvel-cut px-7 py-2.5 bg-[#ED1D24] hover:bg-[#B91319] text-white font-marvel text-base tracking-[0.12em] transition-colors">
+                    ENTER ARENA
                 </button>
             </div>
 
             <!-- 3D Poster Cards Grid -->
-            <div id="poster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2"></div>
+            <div id="poster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-1"></div>
 
             <!-- Selected Matchup Skill Breakdown -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div id="p1-skill-box" class="bg-[#232529] border border-[#383A40] rounded-xl p-4 text-xs"></div>
-                <div id="p2-skill-box" class="bg-[#232529] border border-[#383A40] rounded-xl p-4 text-xs"></div>
+                <div id="p1-skill-box" class="bg-[#141418] border-l-4 border-l-[#ED1D24] border border-[#2C2C35] p-4 text-xs"></div>
+                <div id="p2-skill-box" class="bg-[#141418] border-l-4 border-l-white border border-[#2C2C35] p-4 text-xs"></div>
             </div>
         </section>
 
         <!-- SCREEN 2: ARENA -->
         <section id="arena-screen" class="hidden space-y-4">
-            <div class="relative bg-[#1E2024] border border-[#383A40] rounded-xl overflow-hidden shadow-2xl">
+            <div class="relative bg-[#0B0B0D] border-2 border-[#2C2C35] overflow-hidden shadow-2xl">
                 <canvas id="game-canvas" width="1024" height="540" class="w-full h-auto block"></canvas>
 
                 <!-- Match Over Overlay -->
-                <div id="match-overlay" class="hidden absolute inset-0 bg-[#1E2024]/85 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div class="bg-[#232529] border border-[#383A40] rounded-2xl p-6 max-w-md w-full text-center space-y-4 shadow-2xl">
-                        <div id="overlay-badge" class="inline-block bg-[#FFC93C] text-[#2B2D31] text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">VICTORY</div>
-                        <h2 id="overlay-winner" class="text-2xl sm:text-3xl font-extrabold text-white">DOCTOR DOOM WINS</h2>
-                        <p id="overlay-sub" class="text-xs font-mono text-[#94969C]">Match completed</p>
+                <div id="match-overlay" class="hidden absolute inset-0 bg-[#0B0B0D]/85 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-[#141418] border-2 border-[#ED1D24] p-7 max-w-md w-full text-center space-y-4 shadow-2xl">
+                        <div id="overlay-badge" class="inline-block bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-[0.2em] px-3 py-1">VICTORY</div>
+                        <h2 id="overlay-winner" class="font-marvel text-3xl sm:text-4xl text-white">DOCTOR DOOM WINS</h2>
+                        <p id="overlay-sub" class="text-xs uppercase tracking-[0.18em] text-[#9CA3AF]">Battle concluded</p>
                         <div class="flex items-center justify-center gap-3 pt-2">
-                            <button id="btn-rematch" class="px-5 py-2.5 rounded-lg bg-[#FFC93C] hover:bg-[#FFD566] text-[#2B2D31] text-xs font-extrabold uppercase tracking-wider transition-colors">Rematch</button>
-                            <button id="btn-change-fighters" class="px-5 py-2.5 rounded-lg bg-[#2B2D31] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-semibold uppercase tracking-wider transition-colors">Change Fighters</button>
+                            <button id="btn-rematch" class="marvel-cut px-6 py-2.5 bg-[#ED1D24] hover:bg-[#B91319] text-white font-marvel text-sm tracking-[0.12em] transition-colors">REMATCH</button>
+                            <button id="btn-change-fighters" class="px-5 py-2.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-white text-xs font-bold uppercase tracking-widest transition-colors">ROSTER</button>
                         </div>
                     </div>
                 </div>
@@ -93,32 +94,32 @@
 
             <!-- Controls Legend -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div class="bg-[#232529] border border-[#383A40] rounded-xl p-4">
-                    <div class="font-bold uppercase tracking-wider text-[#FFC93C] mb-2">Player 1 Controls</div>
-                    <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 font-mono text-[#D9DADC]">
-                        <div><span class="text-[#94969C]">Move / Jump:</span> A, D, W</div>
-                        <div><span class="text-[#94969C]">Block:</span> S</div>
-                        <div><span class="text-[#94969C]">Light / Heavy:</span> F / G</div>
-                        <div><span class="text-[#94969C]">Special 1 / 2:</span> H / R</div>
-                        <div class="col-span-2"><span class="text-[#94969C]">Ultimate / Finisher:</span> <span class="text-[#FFC93C] font-bold">T</span></div>
+                <div class="bg-[#141418] border-l-4 border-l-[#ED1D24] border border-[#2C2C35] p-4">
+                    <div class="font-marvel text-sm tracking-widest text-[#ED1D24] mb-2">PLAYER 1 COMBAT CONTROLS</div>
+                    <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 uppercase tracking-wider text-[#F3F4F6]">
+                        <div><span class="text-[#9CA3AF]">Move / Jump:</span> A, D, W</div>
+                        <div><span class="text-[#9CA3AF]">Guard:</span> S</div>
+                        <div><span class="text-[#9CA3AF]">Strike / Heavy:</span> F / G</div>
+                        <div><span class="text-[#9CA3AF]">Power 1 / 2:</span> H / R</div>
+                        <div class="col-span-2"><span class="text-[#9CA3AF]">Ultimate / Doomsday Finisher:</span> <span class="text-[#ED1D24] font-bold">T</span></div>
                     </div>
                 </div>
-                <div class="bg-[#232529] border border-[#383A40] rounded-xl p-4">
-                    <div class="font-bold uppercase tracking-wider text-[#D9DADC] mb-2">Player 2 Controls (2P Mode)</div>
-                    <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 font-mono text-[#D9DADC]">
-                        <div><span class="text-[#94969C]">Move / Jump:</span> Arrows</div>
-                        <div><span class="text-[#94969C]">Block:</span> Down</div>
-                        <div><span class="text-[#94969C]">Light / Heavy:</span> J / K</div>
-                        <div><span class="text-[#94969C]">Special 1 / 2:</span> L / U</div>
-                        <div class="col-span-2"><span class="text-[#94969C]">Ultimate / Finisher:</span> <span class="text-[#FFC93C] font-bold">I</span></div>
+                <div class="bg-[#141418] border-l-4 border-l-white border border-[#2C2C35] p-4">
+                    <div class="font-marvel text-sm tracking-widest text-white mb-2">PLAYER 2 COMBAT CONTROLS</div>
+                    <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 uppercase tracking-wider text-[#F3F4F6]">
+                        <div><span class="text-[#9CA3AF]">Move / Jump:</span> Arrows</div>
+                        <div><span class="text-[#9CA3AF]">Guard:</span> Down</div>
+                        <div><span class="text-[#9CA3AF]">Strike / Heavy:</span> J / K</div>
+                        <div><span class="text-[#9CA3AF]">Power 1 / 2:</span> L / U</div>
+                        <div class="col-span-2"><span class="text-[#9CA3AF]">Ultimate / Doomsday Finisher:</span> <span class="text-[#ED1D24] font-bold">I</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <footer class="mt-8 pt-4 border-t border-[#383A40] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#94969C]">
-            <span>Non-commercial fan-made tribute project. All Marvel characters belong to Marvel Entertainment / Disney.</span>
-            <span class="font-mono text-[#D9DADC]">Modular Client-Side Engine</span>
+        <footer class="mt-8 pt-4 border-t border-[#2C2C35] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-[#9CA3AF]">
+            <span>Non-commercial fan-made tribute. All Marvel characters and trademarks belong to Marvel Entertainment / Disney.</span>
+            <span class="text-white font-semibold">DOOMSDAY ENGINE</span>
         </footer>
     </div>
 
