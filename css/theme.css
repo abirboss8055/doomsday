@@ -1,0 +1,20 @@
+:root {
+    --bg-main: #2B2D31;
+    --bg-card: #232529;
+    --bg-input: #1E2024;
+    --border-subtle: #383A40;
+    --text-silver: #D9DADC;
+    --text-muted: #94969C;
+    --accent-yellow: #FFC93C;
+    --accent-yellow-hover: #FFD566;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-silver);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+canvas {
+    touch-action: none;
+}
