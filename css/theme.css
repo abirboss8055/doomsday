@@ -1,18 +1,44 @@
 :root {
-    --bg-main: #2B2D31;
-    --bg-card: #232529;
-    --bg-input: #1E2024;
-    --border-subtle: #383A40;
-    --text-silver: #D9DADC;
-    --text-muted: #94969C;
-    --accent-yellow: #FFC93C;
-    --accent-yellow-hover: #FFD566;
+    --marvel-red: #ED1D24;
+    --marvel-red-dark: #B91319;
+    --marvel-black: #0B0B0D;
+    --marvel-surface: #141418;
+    --marvel-panel: #1A1A20;
+    --marvel-border: #2C2C35;
+    --marvel-text: #F3F4F6;
+    --marvel-muted: #9CA3AF;
 }
 
 body {
-    background-color: var(--bg-main);
-    color: var(--text-silver);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--marvel-black);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(237, 29, 36, 0.16), transparent 55%),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 18px 18px;
+    color: var(--marvel-text);
+    font-family: 'Oswald', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.font-marvel {
+    font-family: 'Anton', Impact, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.marvel-logo-box {
+    background-color: var(--marvel-red);
+    color: #FFFFFF;
+    font-family: 'Anton', Impact, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    padding: 4px 12px 2px;
+    display: inline-block;
+    box-shadow: 0 0 24px rgba(237, 29, 36, 0.45);
+}
+
+.marvel-cut {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
 canvas {
