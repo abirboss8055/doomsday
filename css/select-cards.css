@@ -4,66 +4,66 @@
 
 .hero-poster {
     position: relative;
-    height: 410px;
-    border-radius: 16px;
+    height: 415px;
+    border-radius: 4px;
     overflow: hidden;
-    background: #1E2024;
-    border: 2px solid #383A40;
+    background: #141418;
+    border: 2px solid #2C2C35;
     cursor: pointer;
     transform-style: preserve-3d;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-poster:hover {
-    border-color: #FFC93C;
-    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55);
+    border-color: #ED1D24;
+    box-shadow: 0 20px 40px rgba(237, 29, 36, 0.22);
 }
 
 .hero-poster.is-p1 {
-    border-color: #FFC93C;
-    box-shadow: 0 0 0 2px #FFC93C, 0 18px 36px rgba(0, 0, 0, 0.55);
+    border-color: #ED1D24;
+    box-shadow: 0 0 0 2px #ED1D24, 0 20px 38px rgba(237, 29, 36, 0.35);
 }
 
 .hero-poster.is-p2 {
-    border-color: #D9DADC;
-    box-shadow: 0 0 0 2px #D9DADC, 0 18px 36px rgba(0, 0, 0, 0.55);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 20px 38px rgba(255, 255, 255, 0.18);
 }
 
 /* Top Split Colored Panel */
 .poster-top {
     position: absolute;
     inset: 0 0 42% 0;
-    background: var(--hero-bg, #232529);
+    background: var(--hero-bg, #1A1A20);
     overflow: hidden;
 }
 
 /* Giant Background Typography */
 .poster-giant-text {
     position: absolute;
-    top: -10px;
+    top: -12px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Anton', Impact, sans-serif;
-    font-size: 112px;
+    font-size: 118px;
     line-height: 0.92;
     letter-spacing: 2px;
     text-transform: uppercase;
     white-space: nowrap;
     user-select: none;
-    color: rgba(255, 255, 255, 0.14);
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.16);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28);
     background-size: cover;
     background-position: center;
     -webkit-background-clip: text;
     background-clip: text;
 }
 
-/* Bottom Light/Silver Info Panel */
+/* Bottom Crisp Comic-White Info Panel */
 .poster-bottom {
     position: absolute;
     inset: 58% 0 0 0;
-    background: #D9DADC;
-    color: #2B2D31;
+    background: #F3F4F6;
+    color: #0B0B0D;
     padding: 18px 16px;
     display: flex;
     flex-direction: column;
@@ -71,26 +71,27 @@
 }
 
 .poster-title-block {
-    border-left: 4px solid var(--hero-bg, #2B2D31);
+    border-left: 5px solid var(--hero-bg, #ED1D24);
     padding-left: 10px;
     max-width: 58%;
 }
 
 .poster-name {
     font-family: 'Anton', Impact, sans-serif;
-    font-size: 30px;
-    line-height: 1;
+    font-size: 32px;
+    line-height: 0.98;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: var(--hero-bg, #2B2D31);
+    color: var(--hero-bg, #0B0B0D);
 }
 
 .poster-sub {
-    font-size: 11px;
-    font-weight: 800;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: #2B2D31;
+    color: #111827;
     margin-top: 4px;
 }
 
@@ -107,24 +108,24 @@
 }
 
 .poster-cutout-img {
-    max-height: 86%;
-    max-width: 78%;
+    max-height: 88%;
+    max-width: 80%;
     object-fit: contain;
-    filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.65));
     animation: heroIdle 3.2s ease-in-out infinite;
 }
 
-/* Stylized Fallback Silhouette (shown until you upload PNGs) */
+/* Stylized Fallback Silhouette */
 .poster-fallback-emblem {
     position: absolute;
     right: 14px;
-    bottom: 22px;
+    bottom: 20px;
     width: 118px;
     height: 230px;
-    border-radius: 14px;
-    background: linear-gradient(160deg, var(--hero-primary), #1E2024 85%);
+    border-radius: 6px;
+    background: linear-gradient(160deg, var(--hero-primary), #0B0B0D 85%);
     border: 2px solid var(--hero-accent);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -138,7 +139,7 @@
     height: 44px;
     border-radius: 999px;
     background: var(--hero-accent);
-    box-shadow: 0 0 24px var(--hero-accent);
+    box-shadow: 0 0 26px var(--hero-accent);
 }
 
 @keyframes heroIdle {
@@ -151,10 +152,10 @@
     top: 10px;
     left: 10px;
     z-index: 20;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    padding: 4px 9px;
-    border-radius: 999px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
     text-transform: uppercase;
 }
