@@ -34,14 +34,14 @@
     function renderSkillBox(container, label, charId) {
         const c = ROSTER[charId];
         container.innerHTML = `
-            <div class="flex items-center justify-between mb-2">
-                <span class="font-extrabold uppercase tracking-wider text-white">${label}: ${c.name}</span>
-                <span class="font-mono text-[#FFC93C]">HP ${c.maxHp} &middot; SPD ${c.speed}</span>
+            <div class="flex items-center justify-between mb-2.5">
+                <span class="font-marvel text-base tracking-wider text-white">${label}: ${c.name}</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ED1D24]">HP ${c.maxHp} &middot; SPD ${c.speed}</span>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono text-[#94969C]">
-                <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2"><span class="text-[#FFC93C] block">S1</span>${c.s1Name}</div>
-                <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2"><span class="text-[#FFC93C] block">S2</span>${c.s2Name}</div>
-                <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2"><span class="text-[#FFC93C] block">ULT</span>${c.ultName}</div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] uppercase tracking-wider text-[#D1D5DB]">
+                <div class="bg-[#0B0B0D] border border-[#2C2C35] p-2"><span class="text-[#ED1D24] font-bold block">POWER 1</span>${c.s1Name}</div>
+                <div class="bg-[#0B0B0D] border border-[#2C2C35] p-2"><span class="text-[#ED1D24] font-bold block">POWER 2</span>${c.s2Name}</div>
+                <div class="bg-[#0B0B0D] border border-[#2C2C35] p-2"><span class="text-[#ED1D24] font-bold block">ULTIMATE</span>${c.ultName}</div>
             </div>
         `;
     }
@@ -51,9 +51,9 @@
             const isP1 = config.p1Char === c.id;
             const isP2 = config.p2Char === c.id;
             let badge = '';
-            if (isP1 && isP2) badge = `<span class="slot-pill bg-[#FFC93C] text-[#2B2D31]">P1 &amp; P2</span>`;
-            else if (isP1) badge = `<span class="slot-pill bg-[#FFC93C] text-[#2B2D31]">PLAYER 1</span>`;
-            else if (isP2) badge = `<span class="slot-pill bg-[#D9DADC] text-[#2B2D31]">${config.mode === '1p' ? 'AI' : 'PLAYER 2'}</span>`;
+            if (isP1 && isP2) badge = `<span class="slot-pill bg-[#ED1D24] text-white">P1 &amp; P2</span>`;
+            else if (isP1) badge = `<span class="slot-pill bg-[#ED1D24] text-white">PLAYER 1</span>`;
+            else if (isP2) badge = `<span class="slot-pill bg-white text-[#0B0B0D]">${config.mode === '1p' ? 'AI OPPONENT' : 'PLAYER 2'}</span>`;
 
             return `
                 <div class="poster-stage">
@@ -72,7 +72,7 @@
                                 <div class="poster-name">${c.shortName}</div>
                                 <div class="poster-sub">${c.subtitle}</div>
                             </div>
-                            <div class="text-[10px] font-mono font-bold text-[#2B2D31]/70 uppercase">
+                            <div class="text-[11px] font-bold tracking-widest text-[#0B0B0D]/75 uppercase">
                                 ${c.ultName}
                             </div>
                         </div>
@@ -86,7 +86,7 @@
                             />
                             <div class="poster-fallback-emblem" style="display:none;">
                                 <div class="poster-fallback-glow"></div>
-                                <span class="text-[10px] font-mono font-bold text-white/80 tracking-widest">${c.shortName}</span>
+                                <span class="font-marvel text-xs text-white/90 tracking-widest">${c.shortName}</span>
                             </div>
                         </div>
                     </div>
@@ -94,7 +94,6 @@
             `;
         }).join('');
 
-        // Bind 3D hover tilt
         document.querySelectorAll('.hero-poster').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -109,13 +108,13 @@
                 Sound.select();
                 if (config.activeSlot === 'p1') config.p1Char = card.dataset.char;
                 else config.p2Char = card.dataset.char;
-                updateSelectionUI();
+                renderPosters();
             });
         });
 
         updateSlotButtons();
-        renderSkillBox(els.p1SkillBox, 'Player 1', config.p1Char);
-        renderSkillBox(els.p2SkillBox, config.mode === '1p' ? 'Opponent (AI)' : 'Player 2', config.p2Char);
+        renderSkillBox(els.p1SkillBox, 'PLAYER 1', config.p1Char);
+        renderSkillBox(els.p2SkillBox, config.mode === '1p' ? 'AI OPPONENT' : 'PLAYER 2', config.p2Char);
     }
 
     function updateSlotButtons() {
@@ -123,16 +122,12 @@
         els.slotP2Btn.textContent = `${config.mode === '1p' ? 'AI' : 'P2'}: ${ROSTER[config.p2Char].shortName}`;
 
         els.slotP1Btn.className = config.activeSlot === 'p1'
-            ? 'px-3 py-1.5 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-extrabold transition-colors'
-            : 'px-3 py-1.5 rounded-lg bg-[#1E2024] border border-[#383A40] text-[#D9DADC] text-xs font-bold transition-colors';
+            ? 'px-3.5 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors'
+            : 'px-3.5 py-1.5 bg-[#0B0B0D] border border-[#2C2C35] text-[#D1D5DB] text-xs font-bold uppercase tracking-wider transition-colors';
 
         els.slotP2Btn.className = config.activeSlot === 'p2'
-            ? 'px-3 py-1.5 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-extrabold transition-colors'
-            : 'px-3 py-1.5 rounded-lg bg-[#1E2024] border border-[#383A40] text-[#D9DADC] text-xs font-bold transition-colors';
-    }
-
-    function updateSelectionUI() {
-        renderPosters();
+            ? 'px-3.5 py-1.5 bg-white text-[#0B0B0D] text-xs font-bold uppercase tracking-wider transition-colors'
+            : 'px-3.5 py-1.5 bg-[#0B0B0D] border border-[#2C2C35] text-[#D1D5DB] text-xs font-bold uppercase tracking-wider transition-colors';
     }
 
     els.slotP1Btn.addEventListener('click', () => { config.activeSlot = 'p1'; updateSlotButtons(); });
@@ -144,8 +139,8 @@
             config.mode = modeBtn.dataset.mode;
             document.querySelectorAll('.mode-btn').forEach(b => {
                 b.className = b.dataset.mode === config.mode
-                    ? 'mode-btn px-4 py-2 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors'
-                    : 'mode-btn px-4 py-2 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-semibold transition-colors';
+                    ? 'mode-btn px-4 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors'
+                    : 'mode-btn px-4 py-1.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-[#D1D5DB] text-xs font-semibold uppercase tracking-wider transition-colors';
             });
             els.aiDiffWrap.classList.toggle('hidden', config.mode === '2p');
             renderPosters();
@@ -156,8 +151,8 @@
             config.difficulty = diffBtn.dataset.diff;
             document.querySelectorAll('.diff-btn').forEach(b => {
                 b.className = b.dataset.diff === config.difficulty
-                    ? 'diff-btn px-3 py-1.5 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors'
-                    : 'diff-btn px-3 py-1.5 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-medium transition-colors';
+                    ? 'diff-btn px-3 py-1.5 bg-[#ED1D24] text-white text-xs font-bold uppercase tracking-wider transition-colors'
+                    : 'diff-btn px-3 py-1.5 bg-[#0B0B0D] hover:bg-[#1A1A20] border border-[#2C2C35] text-[#D1D5DB] text-xs font-semibold uppercase tracking-wider transition-colors';
             });
         }
     });
@@ -170,9 +165,9 @@
         Sound.playMusic('assets/audio/fight-theme.mp3');
 
         Engine.start(config, (champ, p1Wins, p2Wins, wasFatality) => {
-            els.overlayBadge.textContent = wasFatality ? 'DOOMSDAY FINISHER' : 'MATCH COMPLETE';
+            els.overlayBadge.textContent = wasFatality ? 'DOOMSDAY FINISHER' : 'BATTLE COMPLETE';
             els.overlayWinner.textContent = `${champ.data.name.toUpperCase()} WINS`;
-            els.overlaySub.textContent = `Final Score: ${p1Wins} - ${p2Wins}`;
+            els.overlaySub.textContent = `FINAL SCORE: ${p1Wins} - ${p2Wins}`;
             els.matchOverlay.classList.remove('hidden');
         });
     }
@@ -191,7 +186,7 @@
     els.btnBackMenu.addEventListener('click', returnToMenu);
     els.btnChangeFighters.addEventListener('click', returnToMenu);
     els.btnSound.addEventListener('click', () => {
-        els.btnSound.textContent = `Sound: ${Sound.toggle() ? 'ON' : 'OFF'}`;
+        els.btnSound.textContent = `SFX: ${Sound.toggle() ? 'ON' : 'OFF'}`;
     });
 
     renderPosters();
