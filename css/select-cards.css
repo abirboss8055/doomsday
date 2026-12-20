@@ -1,0 +1,160 @@
+.poster-stage {
+    perspective: 1000px;
+}
+
+.hero-poster {
+    position: relative;
+    height: 410px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1E2024;
+    border: 2px solid #383A40;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-poster:hover {
+    border-color: #FFC93C;
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55);
+}
+
+.hero-poster.is-p1 {
+    border-color: #FFC93C;
+    box-shadow: 0 0 0 2px #FFC93C, 0 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+.hero-poster.is-p2 {
+    border-color: #D9DADC;
+    box-shadow: 0 0 0 2px #D9DADC, 0 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Top Split Colored Panel */
+.poster-top {
+    position: absolute;
+    inset: 0 0 42% 0;
+    background: var(--hero-bg, #232529);
+    overflow: hidden;
+}
+
+/* Giant Background Typography */
+.poster-giant-text {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 112px;
+    line-height: 0.92;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    color: rgba(255, 255, 255, 0.14);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Bottom Light/Silver Info Panel */
+.poster-bottom {
+    position: absolute;
+    inset: 58% 0 0 0;
+    background: #D9DADC;
+    color: #2B2D31;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.poster-title-block {
+    border-left: 4px solid var(--hero-bg, #2B2D31);
+    padding-left: 10px;
+    max-width: 58%;
+}
+
+.poster-name {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--hero-bg, #2B2D31);
+}
+
+.poster-sub {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #2B2D31;
+    margin-top: 4px;
+}
+
+/* Overlapping 3D Character Cutout */
+.poster-cutout-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-right: 4px;
+    transform: translateZ(35px);
+}
+
+.poster-cutout-img {
+    max-height: 86%;
+    max-width: 78%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.55));
+    animation: heroIdle 3.2s ease-in-out infinite;
+}
+
+/* Stylized Fallback Silhouette (shown until you upload PNGs) */
+.poster-fallback-emblem {
+    position: absolute;
+    right: 14px;
+    bottom: 22px;
+    width: 118px;
+    height: 230px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--hero-primary), #1E2024 85%);
+    border: 2px solid var(--hero-accent);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    animation: heroIdle 3.2s ease-in-out infinite;
+}
+
+.poster-fallback-glow {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--hero-accent);
+    box-shadow: 0 0 24px var(--hero-accent);
+}
+
+@keyframes heroIdle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.slot-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 20;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
